@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyUPI Insights - Transaction Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- FontAwesome CDN for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <main>
+    <h1 id="balance">&#x20B9;0<span>.00</span></h1>
+    
+    <button id="darkModeToggle" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+      <i class="fa-regular fa-moon"></i>
+    </button>
+
+    <form id="transaction-form" autocomplete="off">
+      <div class="basic">
+        <input
+          type="text"
+          id="name"
+          placeholder="+100 Salary or -50 Grocery"
+          required
+          aria-label="Transaction name with amount prefix plus or minus"
+        />
+        <input type="datetime-local" id="datetime" required aria-label="Transaction date and time" />
+      </div>
+
+      <div class="description">
+        <input
+          type="text"
+          id="description"
+          placeholder="Description"
+          required
+          aria-label="Transaction description"
+        />
+      </div>
+
+      <button type="submit">Add New Transaction</button>
+    </form>
+
+    <div class="transactions" id="transactions-list">
+      <p class="no-transactions">No transactions yet. Add your first one!</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  if (sessionStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>
